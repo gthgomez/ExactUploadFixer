@@ -1,5 +1,6 @@
 package com.exactuploadfixer.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -106,6 +107,10 @@ fun EditScreen(
         if (!ui.isProcessing && ui.selectedUri != null && (ui.result != null || ui.resultFailure != null)) {
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
         }
+    }
+
+    BackHandler(enabled = !ui.isProcessing) {
+        showConfirmStartOver = true
     }
 
     Box(
@@ -233,7 +238,7 @@ fun EditScreen(
         ) {
             Icon(
                 if (showAdvanced) Icons.Default.Tune else Icons.Default.Add,
-                contentDescription = stringResource(R.string.edit_dimensions_show),
+                contentDescription = null,
                 modifier = Modifier.size(17.dp)
             )
             Spacer(Modifier.width(6.dp))

@@ -1,5 +1,6 @@
 package com.exactuploadfixer.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -90,6 +91,8 @@ fun ResultScreen(
 
     // Staging state for the snackbar Open action (see saveLauncher below)
     var lastSavedTempFile by remember { mutableStateOf<java.io.File?>(null) }
+
+    BackHandler(onBack = onBackToEdit)
 
     val saveLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("image/jpeg"),

@@ -873,4 +873,22 @@ class MainViewModelTest {
         assertEquals(200_000L, engine.lastConstraints!!.maxBytes)
         assertEquals(0L, engine.lastConstraints!!.minBytes)
     }
+
+    @Test
+    fun `onStartOver preserves billing state including priceLabel and pendingPurchase`() = runTest(testDispatcher) {
+        val billing = FakeBillingGateway()
+        billing.simulatePriceLoaded("$2.99")
+        billing.simulatePendingPurchase()
+        val vm = buildVm(billing = billing)
+        advanceUntilIdle()
+
+        vm.onPhotoPicked(buildJpegUri())
+        vm.onStartOver()
+        advanceUntilIdle()
+
+        assertEquals(AppScreen.Pick, vm.uiState.screen)
+        assertEquals("$2.99", vm.uiState.priceLabel)
+        assertTrue(vm.uiState.pendingPurchase)
+        assertFalse(vm.uiState.isProUnlocked)
+    }
 }

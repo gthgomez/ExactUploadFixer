@@ -132,7 +132,7 @@ object JpegCompression {
                 // Below minBytes: not a fit, not oversize. Keep the HIGHEST
                 // below-min quality — that is the tight lower edge of the
                 // bracket a later binary search must resolve.
-                if (highestBelowMinQuality == null || probe.quality > highestBelowMinQuality!!) {
+                if (highestBelowMinQuality == null || probe.quality > highestBelowMinQuality) {
                     highestBelowMinQuality = probe.quality
                 }
             }

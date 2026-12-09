@@ -120,7 +120,7 @@ class ImageProcessor(private val context: Context) : UploadFixerEngine {
                 workingBitmap = opaque
                 if (passBitmap === working) passBitmap = opaque
             }
-            val finalWorking = workingBitmap!!
+            val finalWorking = workingBitmap
 
             val degradationReasons = mutableListOf<FixDegradation>()
             if (!constraints.hasDimensions && sampleSize > 1) {
@@ -339,6 +339,9 @@ class ImageProcessor(private val context: Context) : UploadFixerEngine {
 
     private fun validate(constraints: FixConstraints, uri: Uri): FixFailure? {
         if (constraints.maxBytes <= 0L) return FixFailure.InvalidInput
+        if (constraints.minBytes < 0L || constraints.minBytes > constraints.maxBytes) {
+            return FixFailure.InvalidInput
+        }
 
         val widthMissing = constraints.targetWidth == null
         val heightMissing = constraints.targetHeight == null

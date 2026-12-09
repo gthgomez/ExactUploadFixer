@@ -354,7 +354,11 @@ class MainViewModel(
     fun onStartOver() {
         // Reset everything except billing state
         cancelProcessing()
-        uiState = AppUiState(isProUnlocked = uiState.isProUnlocked)
+        uiState = AppUiState(
+            isProUnlocked = uiState.isProUnlocked,
+            pendingPurchase = uiState.pendingPurchase,
+            priceLabel = uiState.priceLabel
+        )
     }
 
     // ── Lifecycle ────────────────────────────────────────────────────────────

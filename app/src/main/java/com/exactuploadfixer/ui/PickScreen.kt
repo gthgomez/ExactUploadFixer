@@ -22,6 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -158,7 +161,9 @@ fun PickScreen(onPhotoPicked: (Uri?) -> Unit, pickError: String? = null) {
                     style = MaterialTheme.typography.labelMedium,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clickable { uriHandler.openUri(PRIVACY_POLICY_URL) }
+                    modifier = Modifier
+                    .clickable { uriHandler.openUri(PRIVACY_POLICY_URL) }
+                    .semantics { role = Role.Button }
                 )
             }
 
